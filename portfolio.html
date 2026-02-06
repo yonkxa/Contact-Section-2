@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIKA ESPANTALEON</title>
+    <link rel="icon" type="image/x-icon" href="resources/favicon-v2.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jost': ['Jost', 'sans-serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-dark': '#130101',
+                        'brand-red': '#410000',
+                        'brand-red-medium': '#460808',
+                        'brand-red-bright': '#8b0000',
+                        'brand-pink': '#ffa0a0',
+                        'brand-pink-bright': '#ff6b6b',
+                    },
+                    keyframes: {
+                        flyInTopLeft: {
+                            '0%': { transform: 'translate(-300%, -300%) rotate(-360deg) scale(0.3)', opacity: '0' },
+                            '60%': { transform: 'translate(0, 0) rotate(10deg) scale(1.05)', opacity: '1' },
+                            '100%': { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: '1' },
+                        },
+                        flyInTopRight: {
+                            '0%': { transform: 'translate(300%, -300%) rotate(360deg) scale(0.3)', opacity: '0' },
+                            '60%': { transform: 'translate(0, 0) rotate(-10deg) scale(1.05)', opacity: '1' },
+                            '100%': { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: '1' },
+                        },
+                        flyInBottomLeft: {
+                            '0%': { transform: 'translate(-300%, 300%) rotate(360deg) scale(0.3)', opacity: '0' },
+                            '60%': { transform: 'translate(0, 0) rotate(-10deg) scale(1.05)', opacity: '1' },
+                            '100%': { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: '1' },
+                        },
+                        flyInBottomRight: {
+                            '0%': { transform: 'translate(300%, 300%) rotate(-360deg) scale(0.3)', opacity: '0' },
+                            '60%': { transform: 'translate(0, 0) rotate(10deg) scale(1.05)', opacity: '1' },
+                            '100%': { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            'from': { opacity: '0' },
+                            'to': { opacity: '1' },
+                        },
+                        fadeInUp: {
+                            'from': { opacity: '0', transform: 'translateY(30px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeInDown: {
+                            'from': { opacity: '0', transform: 'translateY(-30px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInLeft: {
+                            'from': { opacity: '0', transform: 'translateX(-50px)' },
+                            'to': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        slideInRight: {
+                            'from': { opacity: '0', transform: 'translateX(50px)' },
+                            'to': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        lineGrow: {
+                            'from': { width: '0' },
+                            'to': { width: '900px' },
+                        },
+                        logoPop: {
+                            '0%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.2)' },
+                            '100%': { transform: 'scale(1)' },
+                        },
+                        toggleBounce: {
+                            '0%': { transform: 'rotate(-10deg) scale(1)' },
+                            '50%': { transform: 'rotate(0deg) scale(1.15)' },
+                            '100%': { transform: 'rotate(-10deg) scale(1)' },
+                        },
+                        float1: {
+                            '0%, 100%': { transform: 'translate(0, 0) rotate(0deg)' },
+                            '25%': { transform: 'translate(100px, -80px) rotate(90deg)' },
+                            '50%': { transform: 'translate(200px, 50px) rotate(180deg)' },
+                            '75%': { transform: 'translate(50px, 100px) rotate(270deg)' },
+                        },
+                        float2: {
+                            '0%, 100%': { transform: 'translate(0, 0) rotate(0deg)' },
+                            '25%': { transform: 'translate(-120px, 70px) rotate(90deg)' },
+                            '50%': { transform: 'translate(-80px, -100px) rotate(180deg)' },
+                            '75%': { transform: 'translate(-150px, 50px) rotate(270deg)' },
+                        },
+                        float3: {
+                            '0%, 100%': { transform: 'translate(0, 0) scale(1) rotate(0deg)' },
+                            '33%': { transform: 'translate(80px, -60px) scale(1.1) rotate(120deg)' },
+                            '66%': { transform: 'translate(-70px, 80px) scale(0.9) rotate(240deg)' },
+                        },
+                        fadeInScale: {
+                            'from': { opacity: '0', transform: 'scale(0.8)' },
+                            'to': { opacity: '1', transform: 'scale(1)' },
+                        },
+                    },
+                    animation: {
+                        'fly-top-left': 'flyInTopLeft 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'fly-top-right': 'flyInTopRight 2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s forwards',
+                        'fly-bottom-left': 'flyInBottomLeft 2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s forwards',
+                        'fly-bottom-right': 'flyInBottomRight 2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards',
+                        'fade-in': 'fadeIn 1s ease-out 0.6s forwards',
+                        'fade-in-up': 'fadeInUp 1s ease-out 0.2s backwards',
+                        'fade-in-up-delay': 'fadeInUp 1s ease-out 0.4s backwards',
+                        'fade-in-down': 'fadeInDown 0.8s ease-out',
+                        'line-grow': 'lineGrow 1.2s ease-out 0.6s backwards',
+                        'logo-pop': 'logoPop 0.4s ease',
+                        'toggle-bounce': 'toggleBounce 0.8s ease-in-out infinite',
+                        'float-1': 'float1 25s ease-in-out infinite',
+                        'float-2': 'float2 30s ease-in-out infinite',
+                        'float-3': 'float3 28s ease-in-out infinite',
+                        'fade-in-scale': 'fadeInScale 0.8s ease-out 0.8s backwards',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar styles */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #460808, #8b0000);
+            border-radius: 10px;
+            border: 2px solid #f0f0f0;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #8b0000, #460808);
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #1a0505;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ffa0a0, #ff6b6b);
+            border: 2px solid #1a0505;
+        }
+
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff6b6b, #ffa0a0);
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #460808 #f0f0f0;
+        }
+
+        .dark * {
+            scrollbar-color: #ffa0a0 #1a0505;
+        }
+
+        /* Gradient text effect */
+        .name-gradient {
+            background: linear-gradient(90deg, #410000 0%, #8b0000 50%, #410000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            transition: background-position 0.5s ease;
+        }
+
+        .name-gradient:hover {
+            background-position: 200% center;
+        }
+
+        .dark .name-gradient {
+            background: linear-gradient(90deg, #ffffff 0%, #ffa0a0 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+        }
+
+        /* Underline animation for nav */
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #460808, #ffa0a0);
+            transition: width 0.4s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .dark .nav-link::after {
+            background-color: #ffffff;
+        }
+
+        /* Button shimmer effect */
+        .btn-shimmer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-shimmer:hover::before {
+            left: 100%;
+        }
+
+        /* Glass effect transitions */
+        .splash-screen.glass-transition {
+            background: rgba(255, 255, 255, 0.3) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .dark .splash-screen.glass-transition {
+            background: rgba(19, 1, 1, 0.3) !important;
+        }
+
+        .splash-screen.fade-out {
+            opacity: 0;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            pointer-events: none;
+        }
+
+        .splash-screen.glass-transition .logo-assembly {
+            transform: scale(1.1);
+        }
+
+        .splash-screen.fade-out .logo-assembly {
+            opacity: 0;
+            transform: scale(1.3);
+        }
+
+        /* Logo pieces clip paths */
+        .piece-1 {
+            clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%);
+        }
+
+        .piece-2 {
+            clip-path: polygon(50% 0, 100% 0, 100% 50%, 50% 50%);
+        }
+
+        .piece-3 {
+            clip-path: polygon(0 50%, 50% 50%, 50% 100%, 0 100%);
+        }
+
+        .piece-4 {
+            clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
+        }
+
+        /* Responsive line grow animation */
+        @media (max-width: 768px) {
+            @keyframes lineGrow {
+                from {
+                    width: 0;
+                }
+                to {
+                    width: 100%;
+                }
+            }
+        }
+
+        /* Dark mode body styles */
+        .dark {
+            background: #130101 !important;
+            color: #ffffff !important;
+        }
+
+        /* Logo filter for dark mode */
+        .dark .logo img,
+        .dark .logo-piece {
+            filter: brightness(0) invert(1);
+        }
+
+        /* Header dark mode */
+        .dark .header {
+            background: rgba(19, 1, 1, 0.7) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        /* Nav links dark mode */
+        .dark .nav-link {
+            color: #ffffff !important;
+        }
+
+        /* Greeting and tagline dark mode */
+        .dark .greeting {
+            color: #ffffff !important;
+        }
+
+        .dark .tagline {
+            color: #ffa0a0 !important;
+        }
+
+        /* Name outline dark mode */
+        .dark .name-outline {
+            color: #ffffff !important;
+        }
+
+        /* Separator dark mode */
+        .dark .name-separator {
+            background: #ffa0a0 !important;
+        }
+
+        /* Social icons dark mode */
+        .dark .social-link img {
+            filter: brightness(0.9);
+        }
+
+        /* Button dark mode */
+        .dark .know-more-btn {
+            background: linear-gradient(135deg, #ffa0a0, #ff6b6b) !important;
+            color: #130101 !important;
+            box-shadow: 0 4px 15px rgba(255, 160, 160, 0.3) !important;
+        }
+
+        .dark .know-more-btn:hover {
+            box-shadow: 0 6px 25px rgba(255, 160, 160, 0.5) !important;
+        }
+
+        /* Contact section dark mode */
+        .dark .contact-title {
+            color: #ffffff !important;
+        }
+
+        .dark .contact-title::after {
+            background: linear-gradient(90deg, #ffa0a0, #ff6b6b) !important;
+        }
+
+        .dark .contact-info {
+            background: rgba(19, 1, 1, 0.5) !important;
+            border: 1px solid rgba(255, 160, 160, 0.1) !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .dark .contact-subtitle {
+            color: #ffffff !important;
+        }
+
+        .dark .contact-subtitle::after {
+            background: linear-gradient(90deg, #ffa0a0, #ff6b6b) !important;
+        }
+
+        .dark .contact-item span {
+            color: #ffffff !important;
+        }
+
+        .dark .contact-item:hover {
+            background: rgba(255, 160, 160, 0.05) !important;
+        }
+
+        .dark .contact-icon {
+            background: linear-gradient(135deg, #ffa0a0, #ff6b6b) !important;
+            box-shadow: 0 4px 15px rgba(255, 160, 160, 0.2) !important;
+        }
+
+        .dark .icon-light {
+            display: none !important;
+        }
+
+        .dark .icon-dark {
+            display: block !important;
+        }
+
+        .dark .contact-form-wrapper {
+            background: rgba(19, 1, 1, 0.5) !important;
+            border: 1px solid rgba(255, 160, 160, 0.1) !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .dark .form-input,
+        .dark .form-textarea {
+            background: rgba(19, 1, 1, 0.6) !important;
+            border: 2px solid rgba(255, 160, 160, 0.1) !important;
+            color: #ffffff !important;
+        }
+
+        .dark .form-input::placeholder,
+        .dark .form-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .dark .form-input:focus,
+        .dark .form-textarea:focus {
+            border-color: #ffa0a0 !important;
+            background: rgba(19, 1, 1, 0.8) !important;
+            box-shadow: 0 0 0 3px rgba(255, 160, 160, 0.1) !important;
+        }
+
+        .dark .form-submit {
+            background: linear-gradient(135deg, #ffa0a0, #ff6b6b) !important;
+            color: #130101 !important;
+            box-shadow: 0 4px 15px rgba(255, 160, 160, 0.3) !important;
+        }
+
+        .dark .form-submit:hover {
+            box-shadow: 0 6px 25px rgba(255, 160, 160, 0.5) !important;
+        }
+
+        .dark .form-footer {
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* Orbs dark mode */
+        .dark .orb {
+            opacity: 0.04 !important;
+            filter: blur(120px) !important;
+        }
+
+        .dark .orb-1 {
+            background: linear-gradient(135deg, #ffa0a0, #ff6b6b) !important;
+        }
+
+        .dark .orb-2 {
+            background: linear-gradient(135deg, #ff6b6b, #ffa0a0) !important;
+        }
+
+        .dark .orb-3 {
+            background: linear-gradient(135deg, #ffa0a0, #8b0000) !important;
+        }
+
+        /* Splash screen dark mode */
+        .dark .splash-screen {
+            background: #130101 !important;
+        }
+
+        .dark .logo-assembly {
+            filter: drop-shadow(0 10px 30px rgba(255, 160, 160, 0.2));
+        }
+    </style>
+</head>
+
+<body class="dark min-h-screen overflow-y-scroll font-jost bg-white text-brand-dark transition-all duration-400">
+    <!-- Splash Screen -->
+    <div class="splash-screen fixed top-0 left-0 w-full h-full bg-white flex justify-center items-center z-[9999] transition-all duration-1000">
+        <div class="logo-assembly relative w-[350px] h-[350px] max-md:w-[200px] max-md:h-[200px] drop-shadow-[0_10px_30px_rgba(70,8,8,0.3)] transition-all duration-1000">
+            <img src="resources/logo-colored.png" alt="Logo" class="logo-piece piece-1 absolute w-[350px] h-[350px] max-md:w-[200px] max-md:h-[200px] top-0 left-0 animate-fly-top-left">
+            <img src="resources/logo-colored.png" alt="Logo" class="logo-piece piece-2 absolute w-[350px] h-[350px] max-md:w-[200px] max-md:h-[200px] top-0 left-0 animate-fly-top-right">
+            <img src="resources/logo-colored.png" alt="Logo" class="logo-piece piece-3 absolute w-[350px] h-[350px] max-md:w-[200px] max-md:h-[200px] top-0 left-0 animate-fly-bottom-left">
+            <img src="resources/logo-colored.png" alt="Logo" class="logo-piece piece-4 absolute w-[350px] h-[350px] max-md:w-[200px] max-md:h-[200px] top-0 left-0 animate-fly-bottom-right">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header sticky top-0 z-[1000] flex justify-between items-center px-12 py-2.5 bg-white/70 backdrop-blur-md border-b border-white/20 transition-all duration-400 max-md:flex-col max-md:gap-4 max-md:px-5 max-md:py-4">
+        <div class="logo">
+            <img src="resources/logo-colored.png" alt="LOGO" class="h-12 transition-transform duration-300 origin-center hover:rotate-[-8deg] hover:scale-105">
+        </div>
+        <nav class="nav flex items-center gap-14 max-md:gap-4 max-md:ml-0">
+            <a href="#home" class="nav-link active relative no-underline text-brand-red text-xl tracking-wide font-normal transition-all duration-300 hover:font-semibold hover:scale-105 max-md:text-base">Home</a>
+            <a href="#about" class="nav-link relative no-underline text-brand-red text-xl tracking-wide font-normal transition-all duration-300 hover:font-semibold hover:scale-105 max-md:text-base">About</a>
+            <a href="#projects" class="nav-link relative no-underline text-brand-red text-xl tracking-wide font-normal transition-all duration-300 hover:font-semibold hover:scale-105 max-md:text-base">Projects</a>
+            <a href="#contacts" class="nav-link relative no-underline text-brand-red text-xl tracking-wide font-normal transition-all duration-300 hover:font-semibold hover:scale-105 max-md:text-base">Contacts</a>
+
+            <img src="resources/light-mode.png" alt="Toggle Mode" class="mode-toggle w-12 h-12 ml-12 max-md:ml-0 cursor-pointer rotate-[-10deg] transition-all duration-300 hover:opacity-100 hover:drop-shadow-[0_0_8px_#8b0000]">
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section class="hero flex items-center justify-center py-20 px-52 gap-16 max-w-[1400px] mx-auto max-lg:px-20 max-lg:py-10 max-md:px-5" id="home">
+        <div class="name-container select-none flex flex-col items-center justify-center text-center mt-8">
+            <p class="greeting text-2xl font-normal text-brand-red mb-1 animate-fade-in-down max-md:text-base">Annyeong!! I am</p>
+            <h1 class="name-large name-gradient font-jost text-[120px] font-black tracking-[8px] m-0 leading-none animate-fade-in-up max-lg:text-[80px] max-md:text-[55px] max-md:tracking-[4px]">NIKA</h1>
+            <h2 class="name-outline font-jost text-[80px] font-black tracking-[6px] m-0 leading-[0.5] text-brand-red animate-fade-in-up-delay max-lg:text-[60px] max-md:text-[35px] max-md:tracking-[3px] max-md:leading-[1.2]">ESPANTALEON</h2>
+            <p class="tagline text-xl font-light tracking-[3px] mt-4 text-brand-red-medium opacity-0 animate-fade-in max-md:text-sm">3rd Year Student | BSIT 602</p>
+            <div class="name-separator max-w-[900px] w-[90%] h-[3px] bg-brand-red mt-2.5 mx-auto rounded animate-line-grow max-lg:w-4/5 max-md:w-full"></div>
+
+            <div class="social-section flex flex-col items-center mt-4 animate-fade-in-scale">
+                <div class="social-icons flex gap-6 items-center flex-nowrap justify-center max-[560px]:flex-wrap">
+                    <a href="https://instagram.com/spntlnnika" target="_blank" class="social-link block w-11 h-11 transition-all duration-300 opacity-85 hover:translate-y-[-5px] hover:scale-110 hover:opacity-100">
+                        <img src="resources/instagram.png" alt="Instagram" class="w-full h-full object-contain">
+                    </a>
+                    <a href="https://discord.com/users/861419041159643147" target="_blank" class="social-link block w-11 h-11 transition-all duration-300 opacity-85 hover:translate-y-[-5px] hover:scale-110 hover:opacity-100">
+                        <img src="resources/discord.png" alt="Discord" class="w-full h-full object-contain">
+                    </a>
+
+                    <a href="#about" class="know-more-btn btn-shimmer inline-block py-4 px-10 bg-gradient-to-br from-brand-red-medium to-brand-red-bright text-white no-underline text-lg font-semibold tracking-wide rounded-full transition-all duration-300 shadow-[0_4px_15px_rgba(70,8,8,0.3)] relative overflow-hidden mx-4 hover:translate-y-[-3px] hover:shadow-[0_6px_25px_rgba(70,8,8,0.5)] max-w-[320px] w-full max-[560px]:order-5 max-[560px]:text-center">Let's Work Together</a>
+
+                    <a href="https://facebook.com/msnkia" target="_blank" class="social-link block w-11 h-11 transition-all duration-300 opacity-85 hover:translate-y-[-5px] hover:scale-110 hover:opacity-100">
+                        <img src="resources/facebook.png" alt="Facebook" class="w-full h-full object-contain">
+                    </a>
+                    <a href="https://github.com/yonkxa" target="_blank" class="social-link block w-11 h-11 transition-all duration-300 opacity-85 hover:translate-y-[-5px] hover:scale-110 hover:opacity-100">
+                        <img src="resources/github.png" alt="GitHub" class="w-full h-full object-contain">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (placeholder) -->
+    <section id="about" class="min-h-screen py-24 px-12">
+        <!-- Add your about content here -->
+    </section>
+
+    <!-- PROJECTS SECTION (placeholder) -->
+    <section id="projects" class="min-h-screen py-24 px-12">
+        <!-- Add your projects content here -->
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section py-24 px-12 max-w-[1400px] mx-auto" id="contacts">
+        <div class="contact-container w-full">
+            <h2 class="contact-title text-5xl font-bold text-center mb-2.5 text-brand-red relative after:content-[''] after:block after:w-20 after:h-1 after:bg-gradient-to-r after:from-brand-red-medium after:to-brand-red-bright after:mt-4 after:mb-14 after:mx-auto after:rounded max-md:text-[32px]">Contact Us</h2>
+
+            <div class="contact-content grid grid-cols-[1fr_1.2fr] gap-16 items-start max-md:grid-cols-1 max-md:gap-8">
+                <!-- Left side - Contact Info -->
+                <div class="contact-info bg-white/50 backdrop-blur-md p-12 rounded-3xl border border-brand-red/10 shadow-[0_8px_32px_rgba(70,8,8,0.1)] animate-fade-in-up max-md:p-8">
+                    <h3 class="contact-subtitle text-3xl font-bold mb-10 text-brand-red relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-16 after:h-[3px] after:bg-gradient-to-r after:from-brand-red-medium after:to-brand-red-bright after:rounded">Get In Touch</h3>
+
+                    <div class="contact-item flex items-center gap-5 mb-8 p-4 rounded-xl transition-all duration-300 hover:bg-brand-red-medium/5 hover:translate-x-1">
+                        <div class="contact-icon w-12 h-12 min-w-[50px] flex items-center justify-center bg-gradient-to-br from-brand-red-medium to-brand-red-bright rounded-xl p-3 shadow-[0_4px_15px_rgba(70,8,8,0.2)] relative">
+                            <img src="resources/location-white.png" alt="Location" class="icon-light w-full h-full object-contain">
+                            <img src="resources/location-colored.png" alt="Location" class="icon-dark w-full h-full object-contain hidden">
+                        </div>
+                        <span class="text-base text-brand-red font-normal">Davao City, Philippines</span>
+                    </div>
+
+                    <div class="contact-item flex items-center gap-5 mb-8 p-4 rounded-xl transition-all duration-300 hover:bg-brand-red-medium/5 hover:translate-x-1">
+                        <div class="contact-icon w-12 h-12 min-w-[50px] flex items-center justify-center bg-gradient-to-br from-brand-red-medium to-brand-red-bright rounded-xl p-3 shadow-[0_4px_15px_rgba(70,8,8,0.2)] relative">
+                            <img src="resources/email-white.png" alt="Email" class="icon-light w-full h-full object-contain">
+                            <img src="resources/email-colored.png" alt="Email" class="icon-dark w-full h-full object-contain hidden">
+                        </div>
+                        <span class="text-base text-brand-red font-normal">espantaleonnika6@gmail.com</span>
+                    </div>
+
+                    <div class="contact-item flex items-center gap-5 mb-8 p-4 rounded-xl transition-all duration-300 hover:bg-brand-red-medium/5 hover:translate-x-1">
+                        <div class="contact-icon w-12 h-12 min-w-[50px] flex items-center justify-center bg-gradient-to-br from-brand-red-medium to-brand-red-bright rounded-xl p-3 shadow-[0_4px_15px_rgba(70,8,8,0.2)] relative">
+                            <img src="resources/call-white.png" alt="Phone" class="icon-light w-full h-full object-contain">
+                            <img src="resources/call-colored.png" alt="Phone" class="icon-dark w-full h-full object-contain hidden">
+                        </div>
+                        <span class="text-base text-brand-red font-normal">(+63) 931 0044 2399</span>
+                    </div>
+                </div>
+
+                <!-- Right side - Contact Form -->
+                <div class="contact-form-wrapper bg-white/50 backdrop-blur-md p-12 rounded-3xl border border-brand-red/10 shadow-[0_8px_32px_rgba(70,8,8,0.1)] animate-fade-in-up max-md:p-8">
+                    <form class="contact-form flex flex-col gap-5">
+                        <input type="text" placeholder="Your Name" class="form-input w-full py-4 px-5 bg-white/60 border-2 border-brand-red/10 rounded-xl font-jost text-base text-brand-red transition-all duration-300 outline-none placeholder:text-brand-red/50 focus:border-brand-red-bright focus:bg-white/80 focus:shadow-[0_0_0_3px_rgba(139,0,0,0.1)]" required>
+                        <input type="email" placeholder="Your Email" class="form-input w-full py-4 px-5 bg-white/60 border-2 border-brand-red/10 rounded-xl font-jost text-base text-brand-red transition-all duration-300 outline-none placeholder:text-brand-red/50 focus:border-brand-red-bright focus:bg-white/80 focus:shadow-[0_0_0_3px_rgba(139,0,0,0.1)]" required>
+                        <textarea placeholder="Your Message" class="form-textarea w-full py-4 px-5 bg-white/60 border-2 border-brand-red/10 rounded-xl font-jost text-base text-brand-red transition-all duration-300 outline-none resize-y min-h-[150px] placeholder:text-brand-red/50 focus:border-brand-red-bright focus:bg-white/80 focus:shadow-[0_0_0_3px_rgba(139,0,0,0.1)]" rows="6" required></textarea>
+                        <button type="submit" class="form-submit btn-shimmer py-4 px-10 bg-gradient-to-br from-brand-red-medium to-brand-red-bright text-white border-none rounded-full font-jost text-lg font-semibold tracking-wide cursor-pointer transition-all duration-300 shadow-[0_4px_15px_rgba(70,8,8,0.3)] relative overflow-hidden hover:translate-y-[-3px] hover:shadow-[0_6px_25px_rgba(70,8,8,0.5)]">Send Message</button>
+                    </form>
+                    <p class="form-footer text-center mt-5 text-sm text-brand-red/60 flex items-center justify-center gap-2 before:content-['🪭'] before:text-base">LET'S WORK TOGETHER</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background Orbs -->
+    <div class="bg-orbs fixed top-0 left-0 w-full h-full z-[-1] overflow-hidden pointer-events-none">
+        <div class="orb orb-1 absolute rounded-full blur-[100px] opacity-20 w-[500px] h-[500px] bg-gradient-to-br from-brand-red-medium to-brand-red-bright top-[-100px] left-[-100px] animate-float-1"></div>
+        <div class="orb orb-2 absolute rounded-full blur-[100px] opacity-20 w-[600px] h-[600px] bg-gradient-to-br from-brand-red-bright to-brand-pink bottom-[-150px] right-[-150px] animate-float-2"></div>
+        <div class="orb orb-3 absolute rounded-full blur-[100px] opacity-20 w-[450px] h-[450px] bg-gradient-to-br from-brand-red-medium to-brand-pink top-[40%] left-[40%] animate-float-3"></div>
+    </div>
+
+    <script>
+        // Splash Screen - runs immediately
+        (function() {
+            const splash = document.querySelector('.splash-screen');
+            
+            // Wait for logo animation to complete, then fade out
+            setTimeout(() => {
+                splash.classList.add('glass-transition');
+                splash.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 1000);
+            }, 2500);
+        })();
+
+        // Main functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+            const logo = document.querySelector(".logo img");
+            const toggle = document.querySelector(".mode-toggle");
+
+            // Dark mode toggle
+            toggle.addEventListener("click", () => {
+                body.classList.toggle("dark");
+
+                toggle.src = body.classList.contains("dark")
+                    ? "resources/light-mode.png"
+                    : "resources/dark-mode.png";
+
+                logo.classList.add("animate-logo-pop");
+                setTimeout(() => logo.classList.remove("animate-logo-pop"), 400);
+            });
+
+            // Logo mouse interaction
+            logo.addEventListener("mousemove", (e) => {
+                const rect = logo.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const centerX = rect.width / 2;
+                const angle = ((centerX - x) / centerX) * 15;
+                logo.style.transform = `rotate(${angle}deg) scale(1.1)`;
+            });
+
+            logo.addEventListener("mouseleave", () => {
+                logo.style.transform = "rotate(0deg) scale(1)";
+            });
+
+            // Smooth scrolling to sections
+            const navLinks = document.querySelectorAll('.nav a');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                        
+                        const targetId = href.substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        
+                        if (targetSection) {
+                            targetSection.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // Update active nav link based on scroll position
+            window.addEventListener('scroll', () => {
+                let current = 'home';
+                const sections = document.querySelectorAll('section[id]');
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Force scroll to top on page load
+            if (history.scrollRestoration) {
+                history.scrollRestoration = 'manual';
+            }
+            window.scrollTo(0, 0);
+        });
+
+        // On page reload, scroll to top
+        window.addEventListener('beforeunload', () => {
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+
+</html>
